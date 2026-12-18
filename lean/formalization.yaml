@@ -1,0 +1,182 @@
+version: v0.4
+project:
+  name: Predictor-defined protein sequence-basin capacity bounds, finite-sample confidence bounds, exact KL tightness, and pairwise-covariance spectral duality
+  description: >-
+    The compared statement uses only Mathlib definitions, zero custom
+    definitions, zero custom interface structures, and zero custom axioms, and
+    its proof uses zero custom axioms and imports only Mathlib together with
+    the unconditional FoldSpaceDuality proof library (8 pure-Mathlib modules).
+    Lean proves all 21 mathematical theorems of Nature's Favorite Protein Folds
+    Are Not Just the Easiest to Design (v1, Concept DOI
+    10.5281/zenodo.25363757) with zero external mathematical hypotheses:
+    (1) normalization of autoregressive factorized proposals, constructive
+    basin non-emptiness from positive marginal acceptance, the exact
+    random-order Gibbs capacity lower bound B(X; T) <= c_des(X) <= log_2 |A|
+    and supremum preservation (Theorem 1), and the exact temperature-mismatch
+    discrepancy identity with explicit 20-letter tempered softmax witnesses of
+    both signs including a strict violation of c_des (Corollary 1);
+    (2) exact Beta-Binomial CDF integral identity, distribution-free
+    Clopper-Pearson lower confidence limit coverage >= 1 - delta, a
+    self-contained proof from Mathlib of the Maurer-Pontil (2009)
+    Empirical-Bernstein inequality with constant 7 / (3(k - 1)) on finite
+    i.i.d. spaces, unconditional and nonempty-basin 1 - alpha coverage for
+    both one-sided Hoeffding and Empirical-Bernstein per-domain capacity LCBs,
+    and Bonferroni family-wise 1 - alpha coverage across a pre-specified
+    m-temperature grid under arbitrary joint coupling (Theorem 2);
+    (3) the unbiased inverse-probability volume identity
+    E[1[s in V] / q(s | pi)] = |V|, the exact two-term non-negative base-2 KL
+    gap decomposition of c_des(X) - B(X; T), and the population T -> infinity
+    limit recovering Unif(A^L), |V| / |A|^L, and c_des(X) (Theorem 3); and
+    (4) exact fixed-profile Boltzmann entropy derivative
+    dH/dbeta = -(beta / ln 2) Var(g) <= 0, monotonicity on [0, infinity),
+    small-beta O(beta^3) expansion, exact single-mutant shift formula and
+    orthogonal domain-averaged variance quadratic form for rank-1 plus
+    orthogonal residual pairwise kernels, decorrelated-neighbor trace
+    reduction (sigma^2 / L) Tr(C^2), Perron-aligned rank-1 specialization
+    (Proposition 1), and vanishing / strict negativity of the regularized
+    contact-matrix log-determinant on empty and non-empty zero-diagonal
+    contact graphs (Section 4 Methods).
+    Empirical proteome censuses, wet-lab stability regressions, forward-folding
+    predictor benchmarks, and statistical tables on experimental datasets are
+    empirical evaluations rather than deductive mathematical theorems and
+    remain outside the Lean formalization.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [q-bio.BM, math.ST, math.PR]
+  msc2020: [92C40, 94A17, 62G15, 60E15]
+sources:
+- title: "Nature's Favorite Protein Folds Are Not Just the Easiest to Design"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25363757
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25363757
+  relationship: formalizes
+  note: >-
+    Public v1 preprint (main commit 453e8e7182198eb0a2f69f7fd3a01d943e346d62),
+    Theorems 1-3, Corollary 1, Proposition 1, and Section 4 regularized
+    contact-matrix log-determinant sign theorems (all 21 mathematical results
+    of the paper).
+- title: "The use of confidence or fiducial limits illustrated in the case of the binomial"
+  authors: [C. J. Clopper, E. S. Pearson]
+  id: 10.1093/biomet/26.4.404
+  type: paper
+  location: https://doi.org/10.1093/biomet/26.4.404
+  relationship: background
+  note: Clopper-Pearson binomial confidence limits; coverage and Beta-Binomial CDF identity are proved internally in Lean.
+- title: "Empirical Bernstein bounds and sample variance penalization"
+  authors: [Andreas Maurer, Massimiliano Pontil]
+  id: "arXiv:0907.3740"
+  type: paper
+  location: https://arxiv.org/abs/0907.3740
+  relationship: background
+  note: Theorem 4 empirical Bernstein inequality; proved from scratch from Mathlib in FoldSpaceDuality.Proofs.MaurerPontil.
+- title: "Emergence of preferred structures in a simple model of protein folding"
+  authors: [Hao Li, Robert Helling, Chao Tang, Ned Wingreen]
+  id: 10.1126/science.273.5275.666
+  type: paper
+  location: https://doi.org/10.1126/science.273.5275.666
+  relationship: background
+  note: Foundational formulation of the Protein Designability Hypothesis.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: Predictor-defined sequence-basin capacity bounds, finite-sample LCBs, KL tightness, and pairwise-covariance spectral duality
+  abstract: >-
+    Lean proves unconditionally (zero custom definitions, zero custom axioms,
+    zero external paper hypotheses) all 21 mathematical theorems of Nature's
+    Favorite Protein Folds Are Not Just the Easiest to Design: the exact
+    random-order Gibbs capacity lower bound and supremum preservation
+    (Theorem 1), the temperature-mismatch discrepancy identity and explicit
+    20-letter counterexample witnesses (Corollary 1), self-contained proofs of
+    Beta-Binomial CDF equivalence, Clopper-Pearson coverage, and the
+    Maurer-Pontil Empirical-Bernstein inequality yielding distribution-free
+    Hoeffding, Empirical-Bernstein, and Bonferroni multi-temperature per-domain
+    capacity LCBs (Theorem 2), the unbiased inverse-probability volume
+    identity, exact two-term non-negative KL gap decomposition, and
+    high-temperature limit (Theorem 3), fixed-profile Boltzmann entropy
+    derivatives and small-beta expansion together with the orthogonal
+    pairwise-covariance variance decomposition, trace reduction, and Perron
+    alignment (Proposition 1), and the regularized contact-matrix
+    log-determinant sign results (Section 4).
+status:
+  completeness: complete
+  scope: >-
+    FoldSpaceDualityTarget.fold_space_designability_theorems alone is compared.
+    Zero custom definitions, zero custom interface structures, and zero custom
+    axioms appear in RegistryChallenge, which imports only targeted Mathlib
+    modules and contains one intentional comparison placeholder.
+    RegistrySolution imports Mathlib together with the FoldSpaceDuality proof
+    library (8 pure-Mathlib modules), with zero open proofs and zero custom
+    axioms. All 21 mathematical theorems of the paper (Theorems 1-3, Corollary
+    1, Proposition 1, and Section 4 Methods) are proved unconditionally with
+    zero external hypotheses; empirical data analyses and numerical benchmarks
+    on experimental/structural datasets lie outside the Lean formalization.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      Under the author's direction Google Gemini and OpenAI Codex authored,
+      proved, and packaged the standalone FoldSpaceDualityTarget formalization
+      and its FoldSpaceDuality proof modules. Separate Google Gemini and OpenAI
+      Codex sessions independently reviewed the statement, scope, and package
+      and verified the proofs. No human review is claimed.
+fidelity:
+  divergences: >-
+    The compared theorem matches all 21 mathematical theorems of public v1
+    (Theorems 1-3, Corollary 1, Proposition 1, and Section 4 contact-matrix
+    log-determinant sign theorems) verbatim with zero custom definitions and
+    zero external mathematical hypotheses. Empirical censuses, wet-lab
+    regressions, and predictor evaluations in Sections 3-4 are numerical
+    analyses on external datasets rather than deductive mathematical theorems.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Google Gemini
+  - OpenAI Codex
+  notes: >-
+    Independent sessions checked all 21 unconditional declarations in
+    FoldSpaceDuality, verified the zero-custom-definition pure-Mathlib inlining
+    in RegistryChallenge against the v1 manuscript numbering, and ran cold
+    builds, axiom audits, and lake comparator with NanoDa.
+alignment:
+  namespace: FoldSpaceDualityTarget
+  statements:
+  - source: >-
+      (1) Autoregressive proposal normalization, Theorem 1 (non-emptiness,
+      random-order Gibbs capacity lower bound, and supremum preservation), and
+      Corollary 1 (mismatch discrepancy identity and 20-letter arbitrary-sign
+      witnesses). (2) Beta-Binomial CDF identity, Clopper-Pearson coverage,
+      Maurer-Pontil Empirical-Bernstein inequality, and Theorem 2 (Hoeffding
+      LCB, Empirical-Bernstein LCB, and Bonferroni multi-temperature grid).
+      (3) Theorem 3 (unbiased volume identity, exact two-term non-negative KL
+      gap decomposition, and high-temperature limit). (4) Proposition 1
+      (Boltzmann entropy derivative, small-beta expansion, pairwise variance
+      decomposition, decorrelated-neighbor trace reduction, and Perron
+      alignment) and Section 4 regularized contact-matrix log-determinant sign
+      results.
+    lean: FoldSpaceDualityTarget.fold_space_designability_theorems
+    module: RegistryChallenge
+    status: proved

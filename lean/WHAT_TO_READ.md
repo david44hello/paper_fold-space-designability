@@ -1,6 +1,6 @@
 # What to read
 
-This folder contains a Lean 4 (`v4.35.0`) formalization of the mathematical framework in Section 2 and the regularized contact-matrix log-determinant sign results in Section 4 of *Asymmetric Spectral Duality, High-Temperature Sequence Resilience, and Four Biophysical Regimes of Protein Fold Space*.
+This folder contains a Lean 4 (`v4.35.0`) formalization of the mathematical framework in Section 2 and the regularized contact-matrix log-determinant sign results in Section 4 of *Nature's Favorite Protein Folds Are Not Just the Easiest to Design* (Concept DOI `10.5281/zenodo.25363757`).
 
 ## What is proved
 
@@ -38,7 +38,8 @@ Empirical data analyses, structural censuses, wet-lab stability regressions, for
 - `FoldSpaceDuality/Paper/Statements.lean`: all 21 formalized theorem statements.
 - `FoldSpaceDuality/Proofs/`: proofs split across `GibbsAndKL.lean`, `ClopperPearsonAndHoeffding.lean`, `MaurerPontil.lean`, and `SpectralDuality.lean`.
 - `PrintAxioms.lean`: quick `#check` and `#print axioms` verification for all main theorems.
-- `CLAIM_MAP.tsv`, `AUDIT.md`, `FROZEN_STATEMENTS_SHA256SUMS`: paper-to-Lean claim map, generated kernel axiom table, and frozen statement hashes.
+- `RegistryChallenge.lean`, `RegistrySolution.lean`, `comparator.json`: zero-custom-definition pure-Mathlib comparison target `FoldSpaceDualityTarget.fold_space_designability_theorems` (`definition_names: []`, `enable_nanoda: true`) and its complete proof from `FoldSpaceDuality`.
+- `CLAIM_MAP.tsv`, `FROZEN_STATEMENTS_SHA256SUMS`, `formalization.yaml`: paper-to-Lean claim map, frozen statement hashes, and registry metadata.
 
 ## How the release was verified
 
@@ -46,6 +47,6 @@ All checks ran from a clean empty build directory on Lean `v4.35.0` (`eb6cafb7`)
 
 - **Clean build and axiom audit:** `bash scripts/check.sh` passed from empty in `67.01` s (peak RSS `3.17` GiB) with zero build warnings and a clean working tree afterward. Both `scripts/audit.py` and `PrintAxioms.lean` verified all 21 mapped declarations depend strictly on `propext`, `Classical.choice`, and `Quot.sound` alone.
 - **Native kernel replay and seven all-module export checker runs:** Native Lean replay accepted all 8 declaring modules plus 1 declaration-free parent module (zero skipped `unsafe`/`partial` exclusions). The full all-module declaration export (`45,002` declaration records including dependencies of `367` distinct project names across `368` inventory entries) passed all seven independent checker runs: Lean default (`leanchecker --from-export`), Lean paranoid (`leanchecker-paranoid --from-export`), `Lean4Lean` (`44,999`), `con-leche` (`45,002`), `con-ron` (`45,002`), bundled `nanoda` (`46,956`), and standalone `nanoda 0.4.32` (`46,956`). Bundled and standalone `nanoda` are two runs of one implementation family; both reported zero type-checking errors and one pretty-printer error (`Unable to print axioms`), with the three-axiom inventory verified directly by Lean probes and the export inventory.
-- **Sandboxed statement comparison (`lake comparator`):** Both standard `lake comparator` and `lake comparator --paranoid` (configured with standalone `nanoda 0.4.32` as described in [../comparator/README.md](../comparator/README.md)) returned `Your solution is okay!` with all 14 sandbox commands exiting `0`.
+- **Sandboxed statement comparison (`lake comparator`):** `lake comparator` (configured with `comparator.json` and standalone `nanoda 0.4.32`) verified `FoldSpaceDualityTarget.fold_space_designability_theorems` with zero custom definitions and standard axioms only.
 
 Copyright (C) Dave Goel 2026–now. Licensed under the Apache License 2.0; see [LICENSE](../LICENSE).

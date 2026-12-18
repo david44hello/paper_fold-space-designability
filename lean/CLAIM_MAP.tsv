@@ -1,4 +1,5 @@
 paper_claim	paper_lines	lean_declaration	scope_class	scope_notes
+Compared standalone pure-Mathlib target (all 21 mathematical theorems: Thms 1-3, Cor 1, Prop 1, Sec 4 log-det)	79-403	FoldSpaceDualityTarget.fold_space_designability_theorems	PROVED	Zero-custom-definition pure-Mathlib bundling of all 21 unconditional declarations in FoldSpaceDuality.
 Section 2.1: normalized autoregressive proposal factorizes to a valid probability distribution on sequence space	79	FoldSpaceDuality.autoregressive_proposal_isPMF	PROVED	Any finite alphabet and sequence length with normalized step distributions.
 Theorem 1: positive marginal acceptance constructively guarantees a nonempty foldable basin	81-83	FoldSpaceDuality.thm_1_nonempty	PROVED	Finite sequence space and decoding-order space.
 Theorem 1: exact random-order Gibbs capacity lower bound B(X; T) <= c_des(X) and bounds 0 <= c_des(X) <= log2 |A|	81-88	FoldSpaceDuality.thm_1_gibbs_lower_bound	PROVED	Unconditional on any finite alphabet, sequence length L >= 1, and normalized proposal with positive marginal acceptance.

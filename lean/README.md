@@ -1,28 +1,28 @@
-# Lean proofs: Asymmetric Spectral Duality and Sequence-Capacity Bounds
+<!-- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -->
+# Predictor-Defined Sequence-Basin Capacity Bounds and Pairwise-Covariance Spectral Duality (Lean 4.35.0)
 
-The paper's link is on the [front page of this repository](https://github.com/david44hello/paper_fold-space-designability).
+Standalone, zero-custom-definition pure-Mathlib `v4.35.0` formalization of all 21 mathematical theorems of *Nature's Favorite Protein Folds Are Not Just the Easiest to Design* ([Concept DOI `10.5281/zenodo.25363757`](https://doi.org/10.5281/zenodo.25363757)).
 
-We prove all mathematical theorems, corollaries, and propositions of the paper in Lean 4 from Lean's three standard axioms alone, with no custom axioms and no unproved external hypotheses:
+## Quick Verification
 
-- **Theorem 1 and Corollary 1:** the exact random-order Gibbs capacity lower bound `B(X; T) ≤ c_des(X)`, constructive non-emptiness, supremum preservation, autoregressive normalization, and the exact temperature-mismatch discrepancy identity with explicit 20-letter witnesses where the mismatched expression exceeds `c_des(X)` or yields a negative discrepancy.
-- **Theorem 2:** distribution-free per-domain finite-sample lower confidence bounds (both Maurer–Pontil Empirical-Bernstein and one-sided Hoeffding, paired with Clopper–Pearson) and multi-temperature Bonferroni family-wise coverage, including self-contained proofs of the Beta–Binomial CDF identity, Clopper–Pearson coverage, and the Maurer–Pontil (2009) Empirical-Bernstein inequality.
-- **Theorem 3:** the unbiased inverse-probability volume identity, the exact two-term non-negative base-2 KL gap decomposition of `c_des(X) - B(X; T)`, and the population `T → ∞` limit `B(X; T) → c_des(X)`.
-- **Proposition 1:** the exact fixed-profile Boltzmann entropy derivative and `O(β³)` small-`β` expansion, the orthogonal pairwise-covariance variance quadratic form, the decorrelated-neighbor trace reduction, and the Perron-aligned specialization.
-- **Section 4 (Methods):** vanishing on the empty contact graph and strict negativity of the regularized contact-matrix log-determinant for non-empty zero-diagonal symmetric contact matrices satisfying the threshold condition.
+From this `lean/` directory (with Lean `v4.35.0` via `elan` and Mathlib `v4.35.0` fetched):
 
-What is proved and what empirical analyses lie outside the formalization: [WHAT_TO_READ.md](WHAT_TO_READ.md).
+```bash
+bash scripts/check.sh
+```
 
-## How to verify
+This checks:
+1. `sha256sum -c FROZEN_STATEMENTS_SHA256SUMS` (frozen statements, proof modules, claim map, axiom probe, and comparator config).
+2. `python3 -B scripts/audit.py --scan` (zero forbidden constructs across all `.lean` files; sole intentional `sorry` in `RegistryChallenge.lean`).
+3. `lake build FoldSpaceDuality RegistrySolution RegistryChallenge` (cold compilation in `module` mode).
+4. `python3 -B scripts/audit.py` (`lake env lean PrintAxioms.lean` confirming all 22 mapped declarations depend strictly on `[propext, Classical.choice, Quot.sound]`).
 
-1. Install Lean's toolchain manager `elan`: <https://lean-lang.org/install/>.
-2. In this folder, run
+## Layout
 
-       bash scripts/check.sh
+- `RegistryChallenge.lean` — Zero-custom-definition pure-Mathlib target theorem `FoldSpaceDualityTarget.fold_space_designability_theorems` (sole intentional `sorry`).
+- `RegistrySolution.lean` — Complete proof of `FoldSpaceDualityTarget.fold_space_designability_theorems` from `FoldSpaceDuality`.
+- `comparator.json` — Comparator specification (`definition_names: []`, `enable_nanoda: true`, standard axioms only).
+- `FoldSpaceDuality/` — Unconditional pure-Mathlib library (`Defs/` and `Proofs/` plus `Paper/Statements.lean`, 8 modules, zero external paper hypotheses).
+- `CLAIM_MAP.tsv`, `PrintAxioms.lean`, `FROZEN_STATEMENTS_SHA256SUMS`, `formalization.yaml`, `WHAT_TO_READ.md`.
 
-   It fetches the compiled Mathlib library, builds every proof, checks the hashes of the frozen statement files, and compares the axioms that Lean reports for each theorem with [AUDIT.md](AUDIT.md). It ends with these lines:
-
-       Audited 21 distinct declarations across 21 mapped rows (1 unmapped).
-       PASS Published AUDIT.md matches the permitted axiom reports.
-       PASS Build, source scan and mapped declaration audit.
-
-Copyright (C) Dave Goel 2026–now. Licensed under the Apache License 2.0; see [LICENSE](../LICENSE).
+Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see [LICENSE](../LICENSE).
