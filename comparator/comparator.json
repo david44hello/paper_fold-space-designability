@@ -1,0 +1,34 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "FoldSpaceDuality",
+  "definition_names": [],
+  "theorem_names": [
+    "FoldSpaceDuality.autoregressive_proposal_isPMF",
+    "FoldSpaceDuality.thm_1_nonempty",
+    "FoldSpaceDuality.thm_1_gibbs_lower_bound",
+    "FoldSpaceDuality.thm_1_gibbs_supremum",
+    "FoldSpaceDuality.cor_1_mismatch_identity",
+    "FoldSpaceDuality.cor_1_mismatch_arbitrary_sign",
+    "FoldSpaceDuality.beta_binomial_cdf_eq",
+    "FoldSpaceDuality.clopper_pearson_coverage",
+    "FoldSpaceDuality.maurer_pontil_empirical_bernstein",
+    "FoldSpaceDuality.thm_2_hoeffding_lcb",
+    "FoldSpaceDuality.thm_2_maurer_pontil_lcb",
+    "FoldSpaceDuality.thm_2_bonferroni_grid",
+    "FoldSpaceDuality.thm_3_volume_identity",
+    "FoldSpaceDuality.thm_3_kl_gap_identity",
+    "FoldSpaceDuality.thm_3_high_temp_limit",
+    "FoldSpaceDuality.prop_1_boltzmann_entropy_deriv",
+    "FoldSpaceDuality.prop_1_small_beta_expansion",
+    "FoldSpaceDuality.prop_1_variance_decomposition",
+    "FoldSpaceDuality.prop_1_trace_and_perron",
+    "FoldSpaceDuality.sec_4_logdet_empty",
+    "FoldSpaceDuality.sec_4_logdet_neg"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
