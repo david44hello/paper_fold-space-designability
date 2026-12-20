@@ -1,11 +1,11 @@
 # Nature's Favorite Protein Folds Are Not Just the Easiest to Design
 
 **Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v1` (First version: December 17, 2026)  
-**Preprint:** [Zenodo (latest version): 10.5281/zenodo.25363757](https://doi.org/10.5281/zenodo.25363757)  
-**Lean 4 formalization (`v1`):** https://github.com/david44hello/paper_fold-space-designability/tree/v1/lean
+**Version:** `v2` (First version: December 17, 2026; This version: December 20, 2026 — Page-1 Lean verification summary update, mathematics and Lean source unchanged)  
+**Preprint:** [Zenodo (`v2`): 10.5281/zenodo.25457070](https://doi.org/10.5281/zenodo.25457070) · [Zenodo (latest version): 10.5281/zenodo.25363757](https://doi.org/10.5281/zenodo.25363757)  
+**Lean 4 formalization (`v2`):** https://github.com/david44hello/paper_fold-space-designability/tree/v2/lean
 
-[Read the v1 paper](paper/fold_space_designability_v1.pdf) · [v1 LaTeX source](paper/fold_space_designability_v1.tex) · [Companion replay archive](companion_archive.tar.gz)
+[Read the v2 paper](paper/fold_space_designability_v2.pdf) (`MD5 d657248bef841fbf6db3619e7bc3c31b`) · [v2 LaTeX source](paper/fold_space_designability_v2.tex) (`MD5 974c0b58de15f3c25c4b778a2766f3f6`) · [Companion replay archive](companion_archive.tar.gz)
 
 ## Abstract
 
@@ -13,7 +13,7 @@ About ten protein "superfolds" account for a disproportionate share of known pro
 
 ## Lean 4 Formalization
 
-The folder [`lean/`](lean/) contains a Lean 4 formalization of the mathematical results of this paper: Theorems 1 to 3, Corollary 1, Proposition 1, and the contact-matrix log-determinant sign results of Section 4 (zero custom axioms; checked with `lake comparator` using `nanoda 0.4.32`). The empirical data analyses and numerical benchmarks lie outside the formalization. See [`lean/WHAT_TO_READ.md`](lean/WHAT_TO_READ.md) and [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv) for the exact scope and verification instructions.
+The main results are verified in Lean 4 using only Lean's three standard axioms, checked with `lake comparator` using `nanoda 0.4.32` (Theorems 1 to 3, Corollary 1, Proposition 1, and the contact-matrix log-determinant sign results of Section 4; zero custom axioms). The empirical data analyses and numerical benchmarks lie outside the formalization. See [`lean/README.md`](lean/README.md), [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv), and [`comparator/README.md`](comparator/README.md) for the exact scope and verification instructions.
 
 ## Reproducing the analyses
 
