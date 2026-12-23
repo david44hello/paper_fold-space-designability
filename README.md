@@ -1,14 +1,14 @@
 # Nature's Favorite Protein Folds Are Not Just the Easiest to Design
 
 **Author:** Dave Goel ([ORCID: 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))
-**Version:** v3
+**Version:** v4
 **Permanent record:** https://mathpreprints.org/DTEAA.ZHPDA
-**Zenodo DOI (v3):** https://doi.org/10.5281/zenodo.25531583
+**Zenodo DOI (v3):** https://doi.org/10.5281/zenodo.25549534
 **Zenodo Concept DOI (all versions):** https://doi.org/10.5281/zenodo.25363757
 **Hexagon preprint:** https://hexagonmath.org/2612.05129
 **Timestamp proofs:** https://github.com/david44hello/paper_fold-space-designability/tree/main/timestamps
 
-[Read the v3 paper](paper/fold_space_designability_v3.pdf) · [v3 LaTeX source](paper/fold_space_designability_v3.tex)
+[Read the v3 paper](paper/fold_space_designability_v4.pdf) · [v3 LaTeX source](paper/fold_space_designability_v4.tex)
 
 ## Abstract
 
